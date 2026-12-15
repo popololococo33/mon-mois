@@ -1,0 +1,123 @@
+/* Mon mois : le journal de travail de Maxime. Une page claire, faite pour être lue et montrée.
+   Polices servies par le site : Geist (Vercel) et Sora (The Sora Project Authors), licence SIL OFL 1.1, voir polices/licence-*.txt. */
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(polices/geist.woff2) format("woff2")}
+@font-face{font-family:"Sora";font-style:normal;font-weight:100 800;font-display:swap;src:url(polices/sora.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Sora";font-style:normal;font-weight:100 800;font-display:swap;src:url(polices/sora-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --encre:#14161A;
+  --texte:#3A3D45;
+  --gris:#6B7080;
+  --ligne:#E4E5E9;
+  --fond:#FFFFFF;
+  --fond-doux:#F6F6F4;
+  --pilote:#1742D1;
+  --cosmosoft:#B83C0E;
+  --organisation:#565B69;
+  --en-ligne:#17724A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--fond);color:var(--texte);font:400 17px/1.55 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--pilote);outline-offset:3px;border-radius:4px}
+.largeur{width:100%;max-width:912px;margin-inline:auto;padding-inline:28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:absolute;left:12px;top:-60px;background:var(--encre);color:#fff;padding:10px 14px;border-radius:8px;z-index:5}
+.saut:focus{top:12px}
+
+/* En-tête */
+.tete{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-top:28px}
+.marque{font:600 16px/1.2 "Sora",sans-serif;color:var(--encre);letter-spacing:-.01em}
+.marque span{margin-left:10px;font-weight:400;color:var(--gris)}
+.mois-nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.mois-nav a{text-decoration:none;color:var(--gris);padding:4px 0}
+.mois-nav a:hover{color:var(--encre)}
+.mois-nav a[aria-current]{color:var(--encre);font-weight:600;box-shadow:0 2px 0 var(--encre)}
+
+/* Ouverture */
+.ouverture{padding-top:72px}
+h1{font:700 clamp(44px,9vw,84px)/1 "Sora",sans-serif;letter-spacing:-.04em;color:var(--encre)}
+.maj{margin-top:16px;font-size:15px;color:var(--gris)}
+.cap{margin-top:44px;border-top:1px solid var(--ligne)}
+.cap-ligne{display:grid;grid-template-columns:128px 1fr;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--ligne);font-size:20px;line-height:1.4;color:var(--encre)}
+
+/* Étiquettes de produit : une pastille et un nom, jamais la couleur seule */
+.etiquette{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap}
+.etiquette::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.e-pilote{color:var(--pilote)}
+.e-cosmosoft{color:var(--cosmosoft)}
+.e-organisation{color:var(--organisation)}
+
+/* Le mois en bref */
+.bref{display:grid;grid-template-columns:1fr auto;gap:40px 56px;align-items:start;padding-top:56px}
+.chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.chiffres div{display:flex;flex-direction:column-reverse;gap:6px}
+.chiffres dd{font:700 56px/1 "Sora",sans-serif;letter-spacing:-.04em;color:var(--encre)}
+.chiffres dt{font-size:15px;line-height:1.35;color:var(--gris)}
+.cal{width:308px}
+.cal-tetes,.cal-grille{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-tetes span{text-align:center;font-size:12px;color:var(--gris);padding-bottom:6px}
+.cal-jour,.cal-vide{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:14px;font-variant-numeric:tabular-nums;color:var(--texte);text-decoration:none}
+.cal-futur{color:#B4B7C0}
+.cal-fait{background:var(--encre);color:#fff;font-weight:600;transition:background-color .15s ease}
+.cal-fait:hover{background:var(--pilote)}
+.cal-auj{box-shadow:0 0 0 2px var(--fond),0 0 0 4px var(--encre)}
+
+/* Le journal */
+.journal{padding-top:88px}
+h2{font:600 30px/1.15 "Sora",sans-serif;letter-spacing:-.025em;color:var(--encre)}
+.journal h2{padding-bottom:28px}
+.jour{display:grid;grid-template-columns:128px 1fr;gap:20px;padding:36px 0 30px;border-top:1px solid var(--ligne);scroll-margin-top:16px}
+.jour-date{display:flex;flex-direction:column;gap:4px}
+.jour-num{font:700 48px/.95 "Sora",sans-serif;letter-spacing:-.04em;color:var(--encre);font-variant-numeric:tabular-nums}
+.jour-nom{font-size:15px;color:var(--gris)}
+.jour:target .jour-num{color:var(--pilote)}
+h3{font:600 23px/1.25 "Sora",sans-serif;letter-spacing:-.02em;color:var(--encre);padding-top:6px}
+.faits{margin-top:14px}
+.faits li{display:grid;grid-template-columns:124px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--ligne)}
+.faits li:first-child{border-top:0}
+.faits p{max-width:62ch}
+.etat{display:inline-flex;align-items:center;gap:6px;margin-left:4px;font-size:14px;font-weight:600;white-space:nowrap}
+.etat::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.etat-ligne{color:var(--en-ligne)}
+.etat-pret{color:var(--gris)}
+.etat-pret::before{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.lien{margin-left:6px;color:var(--encre);font-weight:500;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+.lien:hover{color:var(--pilote)}
+
+/* Ce qui attend une réponse */
+.attente{margin-top:72px;padding-top:56px;padding-bottom:8px;border-top:1px solid var(--encre)}
+.attente ul{margin-top:20px}
+.attente li{padding:14px 0;border-top:1px solid var(--ligne);max-width:70ch;color:var(--encre)}
+.attente li:first-child{border-top:0}
+
+.pied{padding-top:72px;padding-bottom:56px;font-size:14px;color:var(--gris)}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .largeur{padding-inline:20px}
+  .ouverture{padding-top:48px}
+  .cap-ligne{grid-template-columns:1fr;gap:6px;font-size:18px}
+  .bref{grid-template-columns:1fr;gap:36px;padding-top:44px}
+  .chiffres{gap:14px}
+  .chiffres dd{font-size:44px}
+  .chiffres dt{font-size:14px}
+  .cal{width:100%;max-width:340px}
+  .journal{padding-top:64px}
+  .jour{grid-template-columns:1fr;gap:10px;padding:28px 0 22px}
+  .jour-date{flex-direction:row;align-items:baseline;gap:10px}
+  .jour-num{font-size:40px}
+  h3{font-size:21px;padding-top:0}
+  .faits li{grid-template-columns:1fr;gap:4px}
+  .etat,.lien{margin-left:0}
+  .etat{margin-right:6px}
+}
+@media print{
+  .saut,.mois-nav{display:none}
+  .jour{break-inside:avoid}
+  .cal-fait{background:none;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
+}
